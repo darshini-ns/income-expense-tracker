@@ -21,3 +21,10 @@ income-expense-tracker/
 ├── README.md
 └── screenshots/
     └── desktop.png
+```
+
+## Screenshots
+![Desktop view of the Income & Expense Tracker](screenshots/desktop.png)
+
+## AI Assistance
+AI tools were used for debugging help, documentation wording, and workflow guidance; all code was reviewed and understood.
