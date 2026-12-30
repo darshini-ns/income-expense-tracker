@@ -2,6 +2,8 @@
 
 A responsive, browser-based income and expense tracker built with semantic HTML5, CSS3, and vanilla JavaScript (ES6+), using `localStorage` for persistence.
 
+**Live Demo:** https://darshini-ns.github.io/income-expense-tracker/
+
 ## Features
 - Add income and expense transactions with description, amount, type, category, and date
 - Instant summary cards for Total Income, Total Expenses, and Balance
@@ -18,3 +20,4 @@ income-expense-tracker/
 ├── script.js
 ├── README.md
 └── screenshots/
+    └── desktop.png
