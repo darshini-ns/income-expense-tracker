@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Income &amp; Expense Tracker</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <div>
+        <h1>Income &amp; Expense Tracker</h1>
+        <p class="subtitle">Track cash flow, balance, and transactions locally.</p>
+      </div>
+      <div class="header-actions">
+        <button type="button" id="theme-toggle" class="btn btn-ghost" aria-pressed="false">Dark Mode</button>
+        <button type="button" id="export-csv" class="btn btn-ghost">Export CSV</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container main-grid">
+    <section aria-labelledby="summary-heading" class="summary-grid">
+      <h2 id="summary-heading" class="sr-only">Financial Summary</h2>
+      <article class="card summary-card">
+        <p class="card-label">Total Income</p>
+        <p id="total-income" class="amount income">₹0.00</p>
+      </article>
+      <article class="card summary-card">
+        <p class="card-label">Total Expenses</p>
+        <p id="total-expenses" class="amount expense">₹0.00</p>
+      </article>
+      <article class="card summary-card">
+        <p class="card-label">Balance</p>
+        <p id="balance" class="amount balance">₹0.00</p>
+      </article>
+    </section>
+
+    <section aria-labelledby="form-heading" class="card">
+      <h2 id="form-heading">Add Transaction</h2>
+      <form id="transaction-form" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label for="description">Description</label>
+            <input id="description" name="description" type="text" placeholder="e.g., Grocery store" required />
+          </div>
+          <div class="field">
+            <label for="amount">Amount</label>
+            <input id="amount" name="amount" type="number" step="0.01" min="0.01" placeholder="0.00" required />
+          </div>
+          <div class="field">
+            <label for="type">Type</label>
+            <select id="type" name="type" required>
+              <option value="expense">Expense</option>
+              <option value="income">Income</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+              <option value="Food">Food</option>
+              <option value="Travel">Travel</option>
+              <option value="Bills">Bills</option>
+              <option value="Salary">Salary</option>
+              <option value="Study">Study</option>
+              <option value="Other">Other</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="date">Date</label>
+            <input id="date" name="date" type="date" required />
+          </div>
+        </div>
+        <p id="form-error" class="error-msg" role="alert" aria-live="polite"></p>
+        <button type="submit" class="btn btn-primary">Add Transaction</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="history-heading" class="card">
+      <div class="history-header">
+        <h2 id="history-heading">Transactions</h2>
+        <div class="filters">
+          <label for="filter-type" class="sr-only">Filter by type</label>
+          <select id="filter-type">
+            <option value="all">All Types</option>
+            <option value="income">Income Only</option>
+            <option value="expense">Expenses Only</option>
+          </select>
+          <label for="filter-category" class="sr-only">Filter by category</label>
+          <select id="filter-category">
+            <option value="all">All Categories</option>
+            <option value="Food">Food</option>
+            <option value="Travel">Travel</option>
+            <option value="Bills">Bills</option>
+            <option value="Salary">Salary</option>
+            <option value="Study">Study</option>
+            <option value="Other">Other</option>
+          </select>
+        </div>
+      </div>
+
+      <div id="empty-state" class="empty-state" hidden>
+        <p>No transactions yet. Add your first income or expense above to get started.</p>
+      </div>
+      <ul id="transaction-list" class="transaction-list"></ul>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Milestone Project 1 · HTML, CSS &amp; Vanilla JavaScript</p>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
